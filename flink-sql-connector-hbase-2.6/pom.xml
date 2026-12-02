@@ -93,6 +93,13 @@ under the License.
 							</artifactSet>
 							<filters>
 								<filter>
+									<!-- Natives hbase-shaded-netty ships without its relocation prefix, so its Netty can't load them. -->
+									<artifact>org.apache.hbase.thirdparty:hbase-shaded-netty</artifact>
+									<excludes>
+										<exclude>META-INF/native/libnetty_*</exclude>
+									</excludes>
+								</filter>
+								<filter>
 									<artifact>*:*</artifact>
 									<excludes>
 										<!-- excluded all these files for a clean jar -->
